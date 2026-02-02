@@ -20,7 +20,7 @@ export function useBusinessData() {
   const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
-    fetch('/data/businesses.json')
+    fetch(`${import.meta.env.BASE_URL}data/businesses.json`)
       .then((res) => {
         if (!res.ok) throw new Error('Failed to load business data');
         return res.json();
