@@ -3,6 +3,8 @@ import { FilterProvider } from './context/FilterContext';
 import { Sidebar } from './components/Sidebar/Sidebar';
 import { MobileSearchBar } from './components/Sidebar/MobileSearchBar';
 import { BusinessMap } from './components/Map/Map';
+import { Footer } from './components/Footer/Footer';
+import { AboutModal } from './components/AboutModal/AboutModal';
 import type { Business } from './types';
 import { useFilteredBusinesses } from './hooks/useBusinesses';
 
@@ -25,6 +27,7 @@ function AppContent() {
   const [selectedBusiness, setSelectedBusiness] = useState<Business | null>(null);
   const [shouldPanToSelected, setShouldPanToSelected] = useState(false);
   const [mapBounds, setMapBounds] = useState<MapBounds>(null);
+  const [showAbout, setShowAbout] = useState(false);
   const { businesses, loading, error } = useFilteredBusinesses();
   const isMobile = useIsMobile();
 
@@ -87,7 +90,9 @@ function AppContent() {
             shouldPanToSelected={shouldPanToSelected}
             onBoundsChange={setMapBounds}
           />
+          <Footer onAboutClick={() => setShowAbout(true)} />
         </div>
+        <AboutModal isOpen={showAbout} onClose={() => setShowAbout(false)} />
       </div>
     );
   }
@@ -122,7 +127,9 @@ function AppContent() {
           shouldPanToSelected={shouldPanToSelected}
           onBoundsChange={setMapBounds}
         />
+        <Footer onAboutClick={() => setShowAbout(true)} />
       </div>
+      <AboutModal isOpen={showAbout} onClose={() => setShowAbout(false)} />
     </div>
   );
 }
