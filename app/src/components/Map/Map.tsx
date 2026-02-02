@@ -26,6 +26,21 @@ function MapController({
   const map = useMap();
   const lastSelectedIdRef = useRef<string | null>(null);
 
+  // Handle resize to fix grey areas on mobile
+  useEffect(() => {
+    const handleResize = () => {
+      setTimeout(() => {
+        map.invalidateSize();
+      }, 100);
+    };
+
+    window.addEventListener('resize', handleResize);
+    // Also invalidate on mount after a short delay
+    handleResize();
+
+    return () => window.removeEventListener('resize', handleResize);
+  }, [map]);
+
   // Initialize bounds on mount
   useEffect(() => {
     const bounds = map.getBounds();

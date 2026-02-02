@@ -1,10 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>app</title>
+
+    <!-- Title & Description -->
+    <title>MERCOMUNA Map - Mapa de Comercios de la Ciudad de México</title>
+    <meta name="description" content="Mapa interactivo de comercios registrados en MERCOMUNA. Busca y explora más de 25,000 negocios locales en la Ciudad de México." />
+
+    <!-- Keywords -->
+    <meta name="keywords" content="MERCOMUNA, comercios, negocios, Ciudad de México, CDMX, mapa, directorio, tiendas, locales" />
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MERCOMUNA Map - Mapa de Comercios CDMX" />
+    <meta property="og:description" content="Mapa interactivo de más de 25,000 comercios registrados en MERCOMUNA de la Ciudad de México." />
+    <meta property="og:locale" content="es_MX" />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#E91E8C" />
+    <meta name="msapplication-TileColor" content="#E91E8C" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/mercomuna-map/favicon.svg" />
+    <link rel="apple-touch-icon" href="/mercomuna-map/favicon.svg" />
+
+    <!-- Allow indexing -->
+    <meta name="robots" content="index, follow" />
+
+    <!-- Analytics - Google Analytics 4 -->
+    <!-- Replace G-MPQN075Z40 with your actual ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MPQN075Z40"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-MPQN075Z40');
+    </script>
   </head>
   <body>
     <div id="root"></div>
